@@ -1,5 +1,29 @@
 #include <SFML/Graphics.hpp>
 #include <cmath>
+#include <cstdlib>  // For rand()
+#include <ctime>    // For time()
+
+// Function to move enemies left and right
+void moveEnemiesLeftRight(sf::Sprite* enemies[], int enemyCount, 
+                          float enemySpeed[], float dt) {
+    for (int i = 0; i < enemyCount; i++) {
+        // Move the enemy horizontally
+        enemies[i]->move(sf::Vector2f(enemySpeed[i] * dt, 0));
+        
+        // Get current position
+        sf::Vector2f pos = enemies[i]->getPosition();
+        
+        // If enemy hits left edge, reverse direction (move right)
+        if (pos.x < 0) {
+            enemySpeed[i] = std::abs(enemySpeed[i]);  // Make positive
+        }
+        
+        // If enemy hits right edge, reverse direction (move left)
+        if (pos.x > 800 - 32) {  // 800 is window width, 32 is enemy width
+            enemySpeed[i] = -std::abs(enemySpeed[i]);  // Make negative
+        }
+    }
+}
 
 // Function to check collision between player and platform
 bool checkPlatformCollision(sf::Vector2f playerPos, sf::Vector2u playerSize, 

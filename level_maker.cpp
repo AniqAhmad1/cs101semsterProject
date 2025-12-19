@@ -17,3 +17,10 @@ sf::RectangleShape createWall(float x, float y, float width, float height, sf::C
     wall.setFillColor(color);
     return wall;
 }
+
+// Function to create an enemy sprite
+sf::Sprite createEnemy(const sf::Texture& enemyTexture, float x, float y) {
+    sf::Sprite enemy(enemyTexture);
+    enemy.setPosition(sf::Vector2f(x, y));
+    return enemy;
+}

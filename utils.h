@@ -21,4 +21,7 @@ void handleCollisions(sf::Sprite& player, const sf::Texture& playerTexture,
 
 void handleJump(float& yVelocity, bool& onPlatform, float jumpSpeed);
 
+void moveEnemiesLeftRight(sf::Sprite* enemies[], int enemyCount, 
+                          float enemySpeed[], float dt);
+
 #endif // UTILS_H
